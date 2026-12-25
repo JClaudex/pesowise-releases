@@ -1,0 +1,67 @@
+name: Publish Android download
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", ".github/workflows/android-download.yml"]
+  release:
+    types: [published, released]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pesowise-android-download
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Verify the latest public APK before hosting it
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName)
+          [[ "$version" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          gh release download "$version" --repo "$GITHUB_REPOSITORY" --pattern PesoWise.apk --pattern PesoWise.json --dir "$RUNNER_TEMP"
+          apk="$RUNNER_TEMP/PesoWise.apk"
+          digest=$(sha256sum "$apk" | cut -d ' ' -f1)
+          bytes=$(stat -c %s "$apk")
+          jq -e --arg v "$version" --arg sha "sha256:$digest" --argjson bytes "$bytes" '
+            .tag_name == $v and .prerelease == false and .draft == false and
+            any(.assets[]; .name == "PesoWise.apk" and .size == $bytes and .digest == $sha)
+          ' "$RUNNER_TEMP/PesoWise.json"
+          tools=$(dirname "$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)")
+          "$tools/apksigner" verify --print-certs "$apk" > "$RUNNER_TEMP/cert"
+          grep -Fqi 'certificate SHA-256 digest: cdc4a6a98b2afc3a0cab33c556db6a5bb16d1307dbca1b09866bacd8bc232497' "$RUNNER_TEMP/cert"
+          "$tools/aapt" dump badging "$apk" > "$RUNNER_TEMP/info"
+          grep -F "package: name='com.jclaudex.pesowise.app'" "$RUNNER_TEMP/info" | grep -F "versionName='${version#v}'"
+          mkdir -p "$RUNNER_TEMP/download"
+          cp site/index.html site/icon.png site/PesoWise-Install-QR.png "$apk" "$RUNNER_TEMP/download/"
+          cd "$RUNNER_TEMP/download"
+          sha256sum PesoWise.apk > SHA256SUMS
+          size=$(awk -v bytes="$bytes" 'BEGIN {printf "%.2f", bytes/1000000}')
+          sed -i "s/Latest release/$version · $size MB/" index.html
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/download
+  deploy:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

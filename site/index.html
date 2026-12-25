@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f2f8f5">
+  <meta name="description" content="Get the signed PesoWise Mobile Android app, track spending and plan your wallet offline.">
+  <meta name="referrer" content="no-referrer">
+  <title>Install PesoWise Mobile for Android</title>
+  <link rel="icon" type="image/png" href="icon.png">
+  <style>
+    * {box-sizing:border-box}
+    :root {font:16px/1.5 system-ui,-apple-system,sans-serif; color:#113d38; background:#f2f8f5; --teal:#006b61}
+    body {margin:0; min-height:100svh; display:grid; place-items:center; padding:max(16px,env(safe-area-inset-top)) 14px max(18px,env(safe-area-inset-bottom))}
+    main {width:min(100%,440px); min-width:0}
+    article {background:white; border-radius:26px; overflow:hidden; box-shadow:0 18px 55px #134c3710,0 1px 3px #093c3020}
+    header {position:relative; isolation:isolate; padding:24px 24px 40px; background:linear-gradient(110deg,#044641,#077365 72%,#169a81); color:white}
+    header svg {position:absolute; bottom:0; right:0; width:100%; z-index:-1}
+    h1 {font-size:clamp(25px,7.5vw,34px); letter-spacing:-.05em; line-height:1.12; margin:0}
+    header img {display:block; border-radius:22%; width:50px; height:50px; border:1px solid #fff4; margin-bottom:13px}
+    p {margin:0}
+    header p {font-size:.91rem; color:#d2fff0; margin-top:6px; font-weight:550}
+    section {padding:22px 24px 20px}
+    a {color:var(--teal); font-weight:650; text-underline-offset:3px}
+    .actions {display:flex; flex-direction:column; gap:10px}
+    .action {display:flex; align-items:center; justify-content:center; gap:9px; padding:13px 8px; min-height:52px; text-decoration:none; border:1px solid #b9d6cc; border-radius:15px; text-align:center; line-height:1.3}
+    .action svg {flex-shrink:0; width:20px; height:20px; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; fill:none}
+    .main {background:var(--teal); color:white; border-color:transparent; box-shadow:0 3px 5px #004d3d14}
+    .action:active {opacity:.82}
+    :focus-visible {outline:3px solid #e7a021; outline-offset:3px}
+    .help {margin:17px 0 0; border-radius:14px; padding:14px 16px; background:#eff8f4; font-size:.92rem; color:#355b53}
+    strong {color:#123d37}
+    .help p {margin-top:4px}
+    .help button {margin:2px 0 -7px; background:none; color:var(--teal); font:inherit; font-weight:700; cursor:pointer; border:0; padding:8px 0; min-height:42px; text-decoration:underline; text-underline-offset:3px}
+    #link {display:block; width:100%; font-size:16px; border:1px solid #98c7b9; border-radius:6px; padding:8px; margin:6px 0}
+    #state {font-weight:600; color:var(--teal)}
+    #state:empty {display:none}
+    h2 {font-size:1.07rem; margin:19px 0 10px; letter-spacing:-.02em}
+    ol {list-style:none; padding:0; margin:0; counter-reset:step; display:grid; gap:12px}
+    li {display:grid; grid-template-columns:25px 1fr; gap:10px; color:#405e58; font-size:.93rem}
+    li:before {counter-increment:step; content:counter(step); color:var(--teal); background:#e1f3ec; width:25px; height:25px; display:grid; place-items:center; font-size:.79rem; font-weight:700; border-radius:50%}
+    footer {display:flex; justify-content:center; flex-wrap:wrap; gap:2px 19px; margin-top:10px; font-size:.85rem}
+    footer a {padding:10px 0}
+    [hidden] {display:none !important}
+    @media (max-width:360px) {section {padding:16px} header {padding:18px 16px 34px} header img {width:42px; height:42px} .help {padding:12px}}
+  </style>
+</head>
+<body>
+<main>
+  <article>
+    <header>
+      <svg viewBox="0 0 440 184" aria-hidden="true">
+        <circle cx="374" cy="97" r="60" fill="#e8f4ae" opacity=".07"/>
+        <circle cx="374" cy="97" r="43" fill="#ffe2a1" opacity=".14"/>
+        <circle cx="374" cy="97" r="30" fill="#ffdfa0"/>
+        <path d="M295 62q7 -4 12 2q5 -7 12 -6M339 40q6 -2 10 3q5 -6 11 -5M409 54q4 -3 8 1q2 -4 7 -4" fill="none" stroke="#ccf8e4" stroke-width="2" stroke-linecap="round"/>
+        <path d="M250 184 Q296 127 355 126 T440 93V184" fill="#7cc9a1"/>
+        <path d="M160 184 Q243 160 283 128 T367 132 Q406 138 440 114V184" fill="#34a98c"/>
+        <path d="M30 184 Q85 154 190 167 T343 150 Q384 122 440 139V184" fill="#178577"/>
+        <path d="M0 170 C85 149 135 195 245 165 S381 179 440 143V184H0" fill="#0a635a"/>
+        <path d="M0 178 Q90 162 169 174 T324 164 Q410 170 440 154V184H0" fill="#054942"/>
+      </svg>
+      <img src="icon.png" alt="" width="50" height="50">
+      <h1>PesoWise Mobile</h1>
+      <p>Android · Latest release</p>
+    </header>
+    <section aria-label="Install PesoWise">
+      <div class="actions">
+        <a class="action main" id="apk" href="./PesoWise.apk" download="PesoWise.apk">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg>
+          Download APK
+        </a>
+        <a class="action" id="chrome" hidden href="intent://jclaudex.github.io/pesowise-releases/?browser=chrome#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=https%3A%2F%2Fjclaudex.github.io%2Fpesowise-releases%2F%3Fcopy%3D1;end">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-5M14 3h7v7M21 3 10 14"/></svg>
+          Open in Chrome
+        </a>
+      </div>
+      <aside class="help">
+        <strong id="tip">Download stuck at 100%?</strong>
+        <p id="advice">Check Downloads for PesoWise.apk. If it won’t open, copy the link and paste it into Chrome.</p>
+        <button type="button" id="copy" hidden>Copy APK link</button>
+        <input type="text" id="link" aria-label="APK link to copy" readonly hidden>
+        <p role="status" id="state"></p>
+      </aside>
+      <h2>After downloading</h2>
+      <ol>
+        <li><span>Open <strong>Files → Downloads</strong> and tap <strong>PesoWise.apk</strong>.</span></li>
+        <li><span>If Android asks, allow installs from the app you used to open this file. Tap <strong>Install</strong>.</span></li>
+        <li><span>Open <strong>PesoWise Mobile</strong> to create a wallet or restore a backup.</span></li>
+      </ol>
+    </section>
+  </article>
+  <footer>
+    <a href="https://github.com/JClaudex/pesowise-releases/releases/latest/download/PesoWise.apk">GitHub download</a>
+    <a href="https://github.com/JClaudex/pesowise-releases/releases/latest">Release notes</a>
+    <a href="PesoWise-Install-QR.png">Share QR</a>
+  </footer>
+</main>
+<script>
+  const byId = id => document.getElementById(id);
+  const apk = byId('apk');
+  const chromeButton = byId('chrome');
+  const copy = byId('copy');
+  const link = byId('link');
+  const params = new URLSearchParams(location.search);
+  const android = /Android/i.test(navigator.userAgent);
+  copy.hidden = false;
+  link.value = apk.href;
+  function showLink() {
+    link.hidden = false;
+    link.focus();
+    link.select();
+    byId('state').textContent = 'Press and hold the link to copy it, then paste it into Chrome.';
+  }
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(apk.href);
+      byId('state').textContent = 'Link copied. Paste it into Chrome’s address bar.';
+    } catch {
+      showLink();
+    }
+  });
+  if (params.has('copy')) {
+    showLink();
+  } else if (android && params.get('browser') !== 'chrome') {
+    chromeButton.hidden = false;
+    if (navigator.brave?.isBrave) {
+      navigator.brave.isBrave().then(isBrave => {
+        if (!isBrave) return;
+        byId('tip').textContent = 'Using Brave?';
+        byId('advice').textContent = 'Downloads can stall at 100%. Open this page in Chrome, then tap Download APK. If Chrome doesn’t open, copy the APK link.';
+        apk.before(chromeButton);
+        chromeButton.classList.add('main');
+        apk.classList.remove('main');
+      }).catch(() => {});
+    }
+  }
+</script>
+</body>
+</html>
